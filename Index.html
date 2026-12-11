@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luan BTC Miner</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h1 { color: #f7931a; }
+.card {
+  background: #1c2935;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 14px;
+}
+.number {
+  font-size: 27px;
+  color: #f7931a;
+  font-weight: bold;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #f7931a;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 10px;
+}
+small { color: #aab8c5; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>₿ LUAN BTC MINER</h1>
+  <small>BITCOIN MINING LAB · VERSION 0.1</small>
+
+  <div class="card">
+    <small>HASHES CALCULADOS</small>
+    <div class="number" id="hashes">0</div>
+  </div>
+
+  <div class="card">
+    <small>HASHRATE</small>
+    <div class="number" id="rate">0 H/s</div>
+  </div>
+
+  <div class="card">
+    <small>BTC REAL GANHO</small>
+    <div class="number">0 BTC</div>
+    <small>Simulador educativo. Sem mineração real.</small>
+  </div>
+
+  <button onclick="start()">INICIAR SIMULAÇÃO</button>
+  <button onclick="stop()" style="background:#34495e;color:white">
+    PARAR
+  </button>
+</div>
+
+<script>
+let running = false;
+let total = 0;
+let timer = null;
+
+function start() {
+  if (running) return;
+  running = true;
+  let previous = total;
+  let startTime = Date.now();
+
+  timer = setInterval(() => {
+    if (!running) return;
+
+    total += 1000;
+
+    document.getElementById("hashes").textContent =
+      total.toLocaleString("pt-BR");
+
+    const seconds = (Date.now() - startTime) / 1000;
+    const rate = seconds > 0 ? Math.round((total - previous) / seconds) : 0;
+
+    document.getElementById("rate").textContent =
+      rate.toLocaleString("pt-BR") + " H/s";
+  }, 1000);
+}
+
+function stop() {
+  running = false;
+  clearInterval(timer);
+}
+</script>
+</body>
+</html>
